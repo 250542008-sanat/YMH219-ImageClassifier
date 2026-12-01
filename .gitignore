@@ -1,0 +1,37 @@
+# Visual Studio / .NET derleme ve kullanýcý dosyalarý
+bin/
+obj/
+.vs/
+*.user
+*.csproj.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# Derleme çýktýlarý ve geçici dosyalar
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet paket önbelleði
+packages/
+*.nupkg
+
+# Ham eðitim veri seti (depoyu þiþirmemek için)
+dataset/
+datasets/
+Dataset/
+Datasets/
+
+# Ýþletim sistemi dosyalarý
+.DS_Store
+Thumbs.db
