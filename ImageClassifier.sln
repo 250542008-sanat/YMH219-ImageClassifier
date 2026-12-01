@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImageClassifier", "ImageClassifier.csproj", "{011FE7F9-2E01-48D0-BE46-B096370EF174}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{011FE7F9-2E01-48D0-BE46-B096370EF174}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{011FE7F9-2E01-48D0-BE46-B096370EF174}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{011FE7F9-2E01-48D0-BE46-B096370EF174}.Debug|x64.ActiveCfg = Debug|x64
+		{011FE7F9-2E01-48D0-BE46-B096370EF174}.Debug|x64.Build.0 = Debug|x64
+		{011FE7F9-2E01-48D0-BE46-B096370EF174}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{011FE7F9-2E01-48D0-BE46-B096370EF174}.Release|Any CPU.Build.0 = Release|Any CPU
+		{011FE7F9-2E01-48D0-BE46-B096370EF174}.Release|x64.ActiveCfg = Release|x64
+		{011FE7F9-2E01-48D0-BE46-B096370EF174}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8253AC39-F957-47AA-B5CF-26B6BADED553}
+	EndGlobalSection
+EndGlobal
