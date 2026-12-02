@@ -25,7 +25,7 @@ C# Windows Forms ve ML.NET kullanýlarak geliþtirilmiþ, seçilen bir görüntüyü eði
 
 1. Bu depoyu yerel bilgisayarýnýza klonlayýn:
    ```bash
-  git clone https://github.com/250542008-sanat/YMH219-ImageClassifier.git
+   git clone [https://github.com/250542008-sanat/YMH219-ImageClassifier.git](https://github.com/250542008-sanat/YMH219-ImageClassifier.git)
    ```
 2. `ImageClassifier.sln` dosyasýný Visual Studio ile açýn.
 3. NuGet paketlerinin geri yüklenmesini bekleyin (gerekirse **Restore NuGet Packages** seçeneðini kullanýn).
@@ -50,7 +50,8 @@ C# Windows Forms ve ML.NET kullanýlarak geliþtirilmiþ, seçilen bir görüntüyü eði
 ### Tahmin Örneði 2
 ![Tahmin Örneði 2](screenshots/tahmin2.png)
 
-![Tahmin Örneði 2](screenshots/tahmin3.png)
+### Tahmin Örneði 3
+![Tahmin Örneði 3](screenshots/tahmin3.png)
 
 ## Bilinen Sýnýrlamalar / Geliþtirme Notlarý
 
