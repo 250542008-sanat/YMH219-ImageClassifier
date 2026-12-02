@@ -1,63 +1,63 @@
 # YMH219-ImageClassifier
 
-C# Windows Forms ve ML.NET kullanılarak geliştirilmiş, seçilen bir görüntüyü eğitilmiş makine öğrenmesi modeliyle sınıflandırarak tahmin edilen kategoriyi ve tüm sınıflara ait güven skorlarını gösteren masaüstü uygulaması.
+C# Windows Forms ve ML.NET kullanÄ±larak geliÅŸtirilmiÅŸ, seÃ§ilen bir gÃ¶rÃ¼ntÃ¼yÃ¼ eÄŸitilmiÅŸ makine Ã¶ÄŸrenmesi modeliyle sÄ±nÄ±flandÄ±rarak tahmin edilen kategoriyi ve tÃ¼m sÄ±nÄ±flara ait gÃ¼ven skorlarÄ±nÄ± gÃ¶steren masaÃ¼stÃ¼ uygulamasÄ±.
 
-## Kullanılan Teknolojiler ve NuGet Paketleri
+## KullanÄ±lan Teknolojiler ve NuGet Paketleri
 
 - **C# / .NET Windows Forms**
-- **Microsoft.ML** (`LbfgsMaximumEntropy` çok sınıflı sınıflandırma)
-- **System.Drawing** (görüntü işleme, yeniden boyutlandırma ve özellik çıkarımı)
+- **Microsoft.ML** (`LbfgsMaximumEntropy` Ã§ok sÄ±nÄ±flÄ± sÄ±nÄ±flandÄ±rma)
+- **System.Drawing** (gÃ¶rÃ¼ntÃ¼ iÅŸleme, yeniden boyutlandÄ±rma ve Ã¶zellik Ã§Ä±karÄ±mÄ±)
 
-## Veri Seti ve Eğitim Ortamı
+## Veri Seti ve EÄŸitim OrtamÄ±
 
-- **Veri Seti:** Uygulama içerisindeki `VeriSetiUretici` sınıfı ile oluşturulan 3 kategorili sentetik görüntü veri seti (kategori başına 30 adet olmak üzere toplam 90 eğitim görseli ve 6 test görseli).
-- **Kategoriler (Sınıflar):** `Daire`, `Kare`, `Ucgen`
-- **Özellik Çıkarımı:** Görüntüler 32x32 piksel boyutuna ölçeklenerek gri tonlamalı normalize özellik vektörüne (1024 özellik) dönüştürülür.
-- **Eğitim Ortamı:** Local CPU — ML.NET kod tabanlı eğitim pipeline'ı (%80 eğitim / %20 test ayrımı) ve eğitilmiş modelin `model.zip` olarak diske kaydedilmesi.
+- **Veri Seti:** Uygulama iÃ§erisindeki `VeriSetiUretici` sÄ±nÄ±fÄ± ile oluÅŸturulan 3 kategorili sentetik gÃ¶rÃ¼ntÃ¼ veri seti (kategori baÅŸÄ±na 30 adet olmak Ã¼zere toplam 90 eÄŸitim gÃ¶rseli ve 6 test gÃ¶rseli).
+- **Kategoriler (SÄ±nÄ±flar):** `Daire`, `Kare`, `Ucgen`
+- **Ã–zellik Ã‡Ä±karÄ±mÄ±:** GÃ¶rÃ¼ntÃ¼ler 32x32 piksel boyutuna Ã¶lÃ§eklenerek gri tonlamalÄ± normalize Ã¶zellik vektÃ¶rÃ¼ne (1024 Ã¶zellik) dÃ¶nÃ¼ÅŸtÃ¼rÃ¼lÃ¼r.
+- **EÄŸitim OrtamÄ±:** Local CPU â€” ML.NET kod tabanlÄ± eÄŸitim pipeline'Ä± (%80 eÄŸitim / %20 test ayrÄ±mÄ±) ve eÄŸitilmiÅŸ modelin `model.zip` olarak diske kaydedilmesi.
 
 ## Proje Mimarisi
 
-- `GoruntuModelleri.cs`: Girdi (`GoruntuGirdisi`), ham tahmin (`HamTahmin`), sınıf skoru (`SinifSkoru`) ve sonuç (`TahminSonucu`) veri modelleri.
-- `GoruntuSiniflandirici.cs`: Görüntüden özellik çıkaran (`GoruntuOzellikCikarici`), örnek veri seti oluşturan (`VeriSetiUretici`) ve ML.NET modelini eğiten/yükleyen/tahmin yapan (`GoruntuSiniflandirici`) sınıflar.
-- `Form1.cs`: Kullanıcı arayüzü, dosya seçimi, görsel önizleme, tahmin sonuçlarının gösterimi ve hata yönetimi.
+- `GoruntuModelleri.cs`: Girdi (`GoruntuGirdisi`), ham tahmin (`HamTahmin`), sÄ±nÄ±f skoru (`SinifSkoru`) ve sonuÃ§ (`TahminSonucu`) veri modelleri.
+- `GoruntuSiniflandirici.cs`: GÃ¶rÃ¼ntÃ¼den Ã¶zellik Ã§Ä±karan (`GoruntuOzellikCikarici`), Ã¶rnek veri seti oluÅŸturan (`VeriSetiUretici`) ve ML.NET modelini eÄŸiten/yÃ¼kleyen/tahmin yapan (`GoruntuSiniflandirici`) sÄ±nÄ±flar.
+- `Form1.cs`: KullanÄ±cÄ± arayÃ¼zÃ¼, dosya seÃ§imi, gÃ¶rsel Ã¶nizleme, tahmin sonuÃ§larÄ±nÄ±n gÃ¶sterimi ve hata yÃ¶netimi.
 
-## Kurulum ve Çalıştırma Adımları
+## Kurulum ve Ã‡alÄ±ÅŸtÄ±rma AdÄ±mlarÄ±
 
-1. Bu depoyu yerel bilgisayarınıza klonlayın:
+1. Bu depoyu yerel bilgisayarÄ±nÄ±za klonlayÄ±n:
    ```bash
-   git clone [https://github.com/250542008-sanat/YMH219-ImageClassifier.git](https://github.com/250542008-sanat/YMH219-ImageClassifier.git)
+   git clone https://github.com/250542008-sanat/YMH219-ImageClassifier.git
    ```
-2. `ImageClassifier.sln` dosyasını Visual Studio ile açın.
-3. NuGet paketlerinin geri yüklenmesini bekleyin (gerekirse **Restore NuGet Packages** seçeneğini kullanın).
-4. Platform hedefini **x64** olarak seçip `F5` tuşu veya **Başlat** butonu ile uygulamayı çalıştırın.
-5. Uygulama açıldığında sırasıyla:
-   - **1. Veri Seti Oluştur ve Modeli Eğit** butonuna basarak modeli eğitin.
-   - **2. Görüntü Seç** butonundan test görsellerinden birini seçin.
-   - **3. Tahmin Et** butonuna basarak tahmin edilen sınıfı ve güven skorlarını görüntüleyin.
+2. `ImageClassifier.sln` dosyasÄ±nÄ± Visual Studio ile aÃ§Ä±n.
+3. NuGet paketlerinin geri yÃ¼klenmesini bekleyin (gerekirse **Restore NuGet Packages** seÃ§eneÄŸini kullanÄ±n).
+4. Platform hedefini **x64** olarak seÃ§ip `F5` tuÅŸu veya **BaÅŸlat** butonu ile uygulamayÄ± Ã§alÄ±ÅŸtÄ±rÄ±n.
+5. Uygulama aÃ§Ä±ldÄ±ÄŸÄ±nda sÄ±rasÄ±yla:
+   - **1. Veri Seti OluÅŸtur ve Modeli EÄŸit** butonuna basarak modeli eÄŸitin.
+   - **2. GÃ¶rÃ¼ntÃ¼ SeÃ§** butonundan test gÃ¶rsellerinden birini seÃ§in.
+   - **3. Tahmin Et** butonuna basarak tahmin edilen sÄ±nÄ±fÄ± ve gÃ¼ven skorlarÄ±nÄ± gÃ¶rÃ¼ntÃ¼leyin.
 
-## Uygulamanın Temel Özellikleri
+## UygulamanÄ±n Temel Ã–zellikleri
 
-- **Tek Tıkla Veri Seti ve Model Eğitimi:** Uygulama içinden veri setini oluşturup ML.NET modelini eğitme, doğruluk oranını hesaplama ve modeli kaydetme.
-- **Görüntü Seçme ve Önizleme:** `.jpg`, `.png` veya `.bmp` formatındaki görüntüleri `PictureBox` üzerinde önizleme.
-- **Sınıflandırma ve Güven Skorları:** Tahmin edilen etiketi, en yüksek güven skorunu ve tüm sınıfların olasılık dağılımını listeleme.
-- **Hata Yönetimi:** Eksik model, seçilmemiş görsel veya bozuk dosya durumlarında kullanıcıyı bilgilendirerek uygulamanın çökmesini önleme.
+- **Tek TÄ±kla Veri Seti ve Model EÄŸitimi:** Uygulama iÃ§inden veri setini oluÅŸturup ML.NET modelini eÄŸitme, doÄŸruluk oranÄ±nÄ± hesaplama ve modeli kaydetme.
+- **GÃ¶rÃ¼ntÃ¼ SeÃ§me ve Ã–nizleme:** `.jpg`, `.png` veya `.bmp` formatÄ±ndaki gÃ¶rÃ¼ntÃ¼leri `PictureBox` Ã¼zerinde Ã¶nizleme.
+- **SÄ±nÄ±flandÄ±rma ve GÃ¼ven SkorlarÄ±:** Tahmin edilen etiketi, en yÃ¼ksek gÃ¼ven skorunu ve tÃ¼m sÄ±nÄ±flarÄ±n olasÄ±lÄ±k daÄŸÄ±lÄ±mÄ±nÄ± listeleme.
+- **Hata YÃ¶netimi:** Eksik model, seÃ§ilmemiÅŸ gÃ¶rsel veya bozuk dosya durumlarÄ±nda kullanÄ±cÄ±yÄ± bilgilendirerek uygulamanÄ±n Ã§Ã¶kmesini Ã¶nleme.
 
-## Ekran Görüntüleri
+## Ekran GÃ¶rÃ¼ntÃ¼leri
 
-### Tahmin Örneği 1
-![Tahmin Örneği 1](screenshots/tahmin1.png)
+### Tahmin Ã–rneÄŸi 1
+![Tahmin Ã–rneÄŸi 1](screenshots/tahmin1.png)
 
-### Tahmin Örneği 2
-![Tahmin Örneği 2](screenshots/tahmin2.png)
+### Tahmin Ã–rneÄŸi 2
+![Tahmin Ã–rneÄŸi 2](screenshots/tahmin2.png)
 
-### Tahmin Örneği 3
-![Tahmin Örneği 3](screenshots/tahmin3.png)
+### Tahmin Ã–rneÄŸi 3
+![Tahmin Ã–rneÄŸi 3](screenshots/tahmin3.png)
 
-## Bilinen Sınırlamalar / Geliştirme Notları
+## Bilinen SÄ±nÄ±rlamalar / GeliÅŸtirme NotlarÄ±
 
-- Model yalnızca eğitimde kullanılan geometrik şekil kategorileri (`Daire`, `Kare`, `Ucgen`) arasında tahmin yapabilir; veri seti dışındaki karmaşık fotoğraflarda güven skoru düşebilir veya hatalı sınıflandırma yapılabilir.
-- Küçük ölçekli sentetik veri seti ve temel piksel vektörü kullanıldığı için, gerçek dünya nesneleri için derin öğrenme (CNN / transfer learning) tabanlı bir model ve daha büyük veri seti gereklidir.
+- Model yalnÄ±zca eÄŸitimde kullanÄ±lan geometrik ÅŸekil kategorileri (`Daire`, `Kare`, `Ucgen`) arasÄ±nda tahmin yapabilir; veri seti dÄ±ÅŸÄ±ndaki karmaÅŸÄ±k fotoÄŸraflarda gÃ¼ven skoru dÃ¼ÅŸebilir veya hatalÄ± sÄ±nÄ±flandÄ±rma yapÄ±labilir.
+- KÃ¼Ã§Ã¼k Ã¶lÃ§ekli sentetik veri seti ve temel piksel vektÃ¶rÃ¼ kullanÄ±ldÄ±ÄŸÄ± iÃ§in, gerÃ§ek dÃ¼nya nesneleri iÃ§in derin Ã¶ÄŸrenme (CNN / transfer learning) tabanlÄ± bir model ve daha bÃ¼yÃ¼k veri seti gereklidir.
 
-## Geliştirici
+## GeliÅŸtirici
 
-Mustafa Şahingöz - 250542008
+Mustafa ÅahingÃ¶z - 250542008
